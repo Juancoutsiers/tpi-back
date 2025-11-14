@@ -1,0 +1,72 @@
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        # Rutas para Management Service (Depósitos y Tarifas)
+        - id: management-depositos
+          uri: ${SERVICES_MANAGEMENT_URL:http://localhost:8081}
+          predicates:
+            - Path=/api/v1/depositos/**
+          filters:
+            - StripPrefix=0
+
+        - id: management-tarifas
+          uri: ${SERVICES_MANAGEMENT_URL:http://localhost:8081}
+          predicates:
+            - Path=/api/v1/tarifas/**
+          filters:
+            - StripPrefix=0
+
+        # Rutas para Fleet Service (Camiones)
+        - id: fleet-camiones
+          uri: ${SERVICES_FLEET_URL:http://localhost:8082}
+          predicates:
+            - Path=/api/v1/camiones/**
+          filters:
+            - StripPrefix=0
+
+        # Rutas para Logistics Service (Solicitudes, Rutas, Tramos, Contenedores)
+        - id: logistics-solicitudes
+          uri: ${SERVICES_LOGISTICS_URL:http://localhost:8083}
+          predicates:
+            - Path=/api/v1/solicitudes/**
+          filters:
+            - StripPrefix=0
+
+        - id: logistics-rutas
+          uri: ${SERVICES_LOGISTICS_URL:http://localhost:8083}
+          predicates:
+            - Path=/api/v1/rutas/**
+          filters:
+            - StripPrefix=0
+
+        - id: logistics-tramos
+          uri: ${SERVICES_LOGISTICS_URL:http://localhost:8083}
+          predicates:
+            - Path=/api/v1/tramos/**
+          filters:
+            - StripPrefix=0
+
+        - id: logistics-contenedores
+          uri: ${SERVICES_LOGISTICS_URL:http://localhost:8083}
+          predicates:
+            - Path=/api/v1/contenedores/**
+          filters:
+            - StripPrefix=0
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI:http://keycloak:8080/realms/tpi-logistics}
+          jwk-set-uri: ${SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI:http://keycloak:8080/realms/tpi-logistics/protocol/openid-connect/certs}
+
+server:
+  port: 8000
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    org.springframework.security: DEBUG

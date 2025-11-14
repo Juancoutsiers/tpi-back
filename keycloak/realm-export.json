@@ -1,0 +1,137 @@
+{
+  "id": "tpi-logistics",
+  "realm": "tpi-logistics",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "accessTokenLifespan": 3600,
+  "roles": {
+    "realm": [
+      {
+        "name": "CLIENTE",
+        "description": "Rol para clientes que solicitan transporte"
+      },
+      {
+        "name": "OPERADOR",
+        "description": "Rol para operadores que gestionan el sistema"
+      },
+      {
+        "name": "TRANSPORTISTA",
+        "description": "Rol para transportistas/camioneros"
+      }
+    ]
+  },
+  "users": [
+    {
+      "username": "cliente1",
+      "enabled": true,
+      "email": "cliente1@example.com",
+      "firstName": "Juan",
+      "lastName": "Pérez",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "cliente123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["CLIENTE"]
+    },
+    {
+      "username": "cliente2",
+      "enabled": true,
+      "email": "cliente2@example.com",
+      "firstName": "María",
+      "lastName": "González",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "cliente123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["CLIENTE"]
+    },
+    {
+      "username": "operador1",
+      "enabled": true,
+      "email": "operador1@example.com",
+      "firstName": "Carlos",
+      "lastName": "Rodríguez",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "operador123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["OPERADOR"]
+    },
+    {
+      "username": "operador2",
+      "enabled": true,
+      "email": "operador2@example.com",
+      "firstName": "Ana",
+      "lastName": "Martínez",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "operador123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["OPERADOR"]
+    },
+    {
+      "username": "transportista1",
+      "enabled": true,
+      "email": "transportista1@example.com",
+      "firstName": "Roberto",
+      "lastName": "Fernández",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "transportista123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["TRANSPORTISTA"]
+    },
+    {
+      "username": "transportista2",
+      "enabled": true,
+      "email": "transportista2@example.com",
+      "firstName": "Diego",
+      "lastName": "López",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "transportista123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["TRANSPORTISTA"]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "tpi-backend",
+      "enabled": true,
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["*"],
+      "webOrigins": ["*"],
+      "attributes": {
+        "access.token.lifespan": "3600"
+      }
+    }
+  ]
+}

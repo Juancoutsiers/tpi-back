@@ -1,0 +1,983 @@
+{
+	"info": {
+		"_postman_id": "tpi-backend-2025",
+		"name": "TPI Backend - Sistema de Logística",
+		"description": "Colección completa de endpoints para el sistema de logística de transporte de contenedores",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{access_token}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "keycloak_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "access_token",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Autenticación",
+			"item": [
+				{
+					"name": "Login Cliente",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"pm.collectionVariables.set(\"access_token\", jsonData.access_token);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "username",
+									"value": "cliente1",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "cliente123",
+									"type": "text"
+								},
+								{
+									"key": "grant_type",
+									"value": "password",
+									"type": "text"
+								},
+								{
+									"key": "client_id",
+									"value": "tpi-backend",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{keycloak_url}}/realms/tpi-logistics/protocol/openid-connect/token",
+							"host": [
+								"{{keycloak_url}}"
+							],
+							"path": [
+								"realms",
+								"tpi-logistics",
+								"protocol",
+								"openid-connect",
+								"token"
+							]
+						}
+					}
+				},
+				{
+					"name": "Login Operador",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"pm.collectionVariables.set(\"access_token\", jsonData.access_token);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "username",
+									"value": "operador1",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "operador123",
+									"type": "text"
+								},
+								{
+									"key": "grant_type",
+									"value": "password",
+									"type": "text"
+								},
+								{
+									"key": "client_id",
+									"value": "tpi-backend",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{keycloak_url}}/realms/tpi-logistics/protocol/openid-connect/token",
+							"host": [
+								"{{keycloak_url}}"
+							],
+							"path": [
+								"realms",
+								"tpi-logistics",
+								"protocol",
+								"openid-connect",
+								"token"
+							]
+						}
+					}
+				},
+				{
+					"name": "Login Transportista",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"pm.collectionVariables.set(\"access_token\", jsonData.access_token);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "username",
+									"value": "transportista1",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "transportista123",
+									"type": "text"
+								},
+								{
+									"key": "grant_type",
+									"value": "password",
+									"type": "text"
+								},
+								{
+									"key": "client_id",
+									"value": "tpi-backend",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{keycloak_url}}/realms/tpi-logistics/protocol/openid-connect/token",
+							"host": [
+								"{{keycloak_url}}"
+							],
+							"path": [
+								"realms",
+								"tpi-logistics",
+								"protocol",
+								"openid-connect",
+								"token"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Depósitos",
+			"item": [
+				{
+					"name": "Crear Depósito",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nombre\": \"Depósito Central Córdoba\",\n  \"direccion\": \"Av. Colón 5000, Córdoba\",\n  \"latitud\": -31.4201,\n  \"longitud\": -64.1888,\n  \"costoEstadiaXdia\": 500.0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/depositos",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"depositos"
+							]
+						}
+					}
+				},
+				{
+					"name": "Listar Depósitos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/depositos",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"depositos"
+							]
+						}
+					}
+				},
+				{
+					"name": "Obtener Depósito por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/depositos/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"depositos",
+								"1"
+							]
+						}
+					}
+				},
+				{
+					"name": "Actualizar Depósito",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nombre\": \"Depósito Central Córdoba - Actualizado\",\n  \"direccion\": \"Av. Colón 5000, Córdoba\",\n  \"latitud\": -31.4201,\n  \"longitud\": -64.1888,\n  \"costoEstadiaXdia\": 550.0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/depositos/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"depositos",
+								"1"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Tarifas",
+			"item": [
+				{
+					"name": "Crear Tarifa",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"descripcion\": \"Tarifa Contenedor Estándar\",\n  \"rangoPesoMin\": 0.0,\n  \"rangoPesoMax\": 5000.0,\n  \"rangoVolumenMin\": 0.0,\n  \"rangoVolumenMax\": 50.0,\n  \"valor\": 100.0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/tarifas",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"tarifas"
+							]
+						}
+					}
+				},
+				{
+					"name": "Listar Tarifas",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/tarifas",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"tarifas"
+							]
+						}
+					}
+				},
+				{
+					"name": "Obtener Tarifa por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/tarifas/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"tarifas",
+								"1"
+							]
+						}
+					}
+				},
+				{
+					"name": "Actualizar Tarifa",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"descripcion\": \"Tarifa Contenedor Estándar - Actualizada\",\n  \"rangoPesoMin\": 0.0,\n  \"rangoPesoMax\": 5000.0,\n  \"rangoVolumenMin\": 0.0,\n  \"rangoVolumenMax\": 50.0,\n  \"valor\": 120.0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/tarifas/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"tarifas",
+								"1"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Camiones",
+			"item": [
+				{
+					"name": "Registrar Camión",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"patente\": \"AB123CD\",\n  \"nombreTransportista\": \"Roberto Fernández\",\n  \"telefonoTransportista\": \"+54 351 123-4567\",\n  \"capacidadPeso\": 8000.0,\n  \"capacidadVolumen\": 60.0,\n  \"consumoCombustibleKm\": 0.35,\n  \"costoKm\": 150.0,\n  \"disponible\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/camiones",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"camiones"
+							]
+						}
+					}
+				},
+				{
+					"name": "Listar Camiones",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/camiones",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"camiones"
+							]
+						}
+					}
+				},
+				{
+					"name": "Listar Camiones Disponibles",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/camiones?disponible=true",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"camiones"
+							],
+							"query": [
+								{
+									"key": "disponible",
+									"value": "true"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Obtener Camión por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/camiones/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"camiones",
+								"1"
+							]
+						}
+					}
+				},
+				{
+					"name": "Actualizar Camión",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"patente\": \"AB123CD\",\n  \"nombreTransportista\": \"Roberto Fernández\",\n  \"telefonoTransportista\": \"+54 351 123-4567\",\n  \"capacidadPeso\": 8000.0,\n  \"capacidadVolumen\": 60.0,\n  \"consumoCombustibleKm\": 0.35,\n  \"costoKm\": 160.0,\n  \"disponible\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/camiones/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"camiones",
+								"1"
+							]
+						}
+					}
+				},
+				{
+					"name": "Cambiar Disponibilidad",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"disponible\": false\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/camiones/1/disponibilidad",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"camiones",
+								"1",
+								"disponibilidad"
+							]
+						}
+					}
+				},
+				{
+					"name": "Camiones Disponibles con Capacidad",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/camiones/disponibles?peso=3000&volumen=30",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"camiones",
+								"disponibles"
+							],
+							"query": [
+								{
+									"key": "peso",
+									"value": "3000"
+								},
+								{
+									"key": "volumen",
+									"value": "30"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Validar Capacidad",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/camiones/1/validar-capacidad?peso=3000&volumen=30",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"camiones",
+								"1",
+								"validar-capacidad"
+							],
+							"query": [
+								{
+									"key": "peso",
+									"value": "3000"
+								},
+								{
+									"key": "volumen",
+									"value": "30"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Solicitudes",
+			"item": [
+				{
+					"name": "Crear Solicitud",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nombreCliente\": \"Juan\",\n  \"apellidoCliente\": \"Pérez\",\n  \"emailCliente\": \"juan.perez@example.com\",\n  \"telefonoCliente\": \"+54 351 555-1234\",\n  \"codigoContenedor\": \"CONT-2025-001\",\n  \"pesoContenedor\": 3500.0,\n  \"volumenContenedor\": 35.0,\n  \"origenDireccion\": \"Av. Vélez Sarsfield 1500, Córdoba\",\n  \"origenLatitud\": -31.4135,\n  \"origenLongitud\": -64.1811,\n  \"destinoDireccion\": \"Bv. San Juan 500, Córdoba\",\n  \"destinoLatitud\": -31.4175,\n  \"destinoLongitud\": -64.1836\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/solicitudes",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"solicitudes"
+							]
+						}
+					}
+				},
+				{
+					"name": "Listar Solicitudes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/solicitudes",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"solicitudes"
+							]
+						}
+					}
+				},
+				{
+					"name": "Listar Solicitudes por Estado",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/solicitudes?estado=borrador",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"solicitudes"
+							],
+							"query": [
+								{
+									"key": "estado",
+									"value": "borrador"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Obtener Solicitud por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/solicitudes/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"solicitudes",
+								"1"
+							]
+						}
+					}
+				},
+				{
+					"name": "Obtener Solicitud por Número de Seguimiento",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/solicitudes/seguimiento/TPI-12345678",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"solicitudes",
+								"seguimiento",
+								"TPI-12345678"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Contenedores",
+			"item": [
+				{
+					"name": "Consultar Estado de Contenedor",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/contenedores/1/estado",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"contenedores",
+								"1",
+								"estado"
+							]
+						}
+					}
+				},
+				{
+					"name": "Listar Contenedores Pendientes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/contenedores/pendientes",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"contenedores",
+								"pendientes"
+							]
+						}
+					}
+				},
+				{
+					"name": "Contenedores Pendientes por Estado",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/contenedores/pendientes?estado=en_transito",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"contenedores",
+								"pendientes"
+							],
+							"query": [
+								{
+									"key": "estado",
+									"value": "en_transito"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Tramos",
+			"item": [
+				{
+					"name": "Listar Tramos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/tramos",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"tramos"
+							]
+						}
+					}
+				},
+				{
+					"name": "Listar Tramos por Estado",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/tramos?estado=asignado",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"tramos"
+							],
+							"query": [
+								{
+									"key": "estado",
+									"value": "asignado"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Obtener Tramo por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/tramos/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"tramos",
+								"1"
+							]
+						}
+					}
+				},
+				{
+					"name": "Asignar Camión a Tramo",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"idCamion\": 1,\n  \"patenteCamion\": \"AB123CD\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/tramos/1/asignar-camion",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"tramos",
+								"1",
+								"asignar-camion"
+							]
+						}
+					}
+				},
+				{
+					"name": "Iniciar Tramo",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/tramos/1/iniciar",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"tramos",
+								"1",
+								"iniciar"
+							]
+						}
+					}
+				},
+				{
+					"name": "Finalizar Tramo",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"kmReal\": 25.5,\n  \"observaciones\": \"Entrega completada sin inconvenientes\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/tramos/1/finalizar",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"tramos",
+								"1",
+								"finalizar"
+							]
+						}
+					}
+				},
+				{
+					"name": "Tramos por Camión",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/tramos/camion/AB123CD",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"tramos",
+								"camion",
+								"AB123CD"
+							]
+						}
+					}
+				},
+				{
+					"name": "Tramos Activos por Camión",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/tramos/camion/AB123CD/activos",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"tramos",
+								"camion",
+								"AB123CD",
+								"activos"
+							]
+						}
+					}
+				}
+			]
+		}
+	]
+}
